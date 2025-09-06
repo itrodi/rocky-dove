@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Rocky Dove International School</title>
+  
+  <!-- EmailJS SDK -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f9f9f9;
+      color: #333;
+      line-height: 1.6;
+    }
+    
+    header {
+      background: linear-gradient(135deg, #8B0000, #c14444);
+      color: white;
+      padding: 3rem 1rem;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+    
+    .motto {
+      font-style: italic;
+      color: #ffcccb;
+      font-size: 1.2rem;
+    }
+    
+    nav {
+      background-color: #c14444;
+      padding: 1rem;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    
+    nav a {
+      color: white;
+      margin: 0 20px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+      font-size: 1.1rem;
+    }
+    
+    nav a:hover {
+      color: #ffcccb;
+    }
+    
+    section {
+      padding: 3rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    section h2 {
+      color: #8B0000;
+      margin-bottom: 1.5rem;
+      font-size: 2rem;
+      border-bottom: 2px solid #8B0000;
+      padding-bottom: 0.5rem;
+    }
+    
+    #about {
+      background-color: white;
+      border-radius: 10px;
+      margin: 2rem auto;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    
+    #about p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+    
+    .admission-form {
+      background-color: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    
+    .admission-form label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: bold;
+      color: #555;
+    }
+    
+    .admission-form input, 
+    .admission-form textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 1rem;
+      transition: border-color 0.3s;
+    }
+    
+    .admission-form input:focus,
+    .admission-form textarea:focus {
+      outline: none;
+      border-color: #8B0000;
+    }
+    
+    .admission-form button {
+      background-color: #8B0000;
+      color: white;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 5px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      width: 100%;
+      max-width: 300px;
+    }
+    
+    .admission-form button:hover {
+      background-color: #c14444;
+    }
+    
+    .admission-form button:disabled {
+      background-color: #999;
+      cursor: not-allowed;
+    }
+    
+    .status-message {
+      padding: 1rem;
+      margin: 1rem 0;
+      border-radius: 5px;
+      display: none;
+    }
+    
+    .status-message.success {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+      display: block;
+    }
+    
+    .status-message.error {
+      background-color: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+      display: block;
+    }
+    
+    #contact {
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    
+    #contact p {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .footer {
+      background-color: #8B0000;
+      color: white;
+      text-align: center;
+      padding: 2rem;
+      margin-top: 3rem;
+    }
+    
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 1.8rem;
+      }
+      
+      nav a {
+        margin: 0 10px;
+        font-size: 1rem;
+      }
+      
+      section {
+        padding: 2rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>The Rocky Dove International School</h1>
+    <p class="motto">Excellence is our pride</p>
+  </header>
+  
+  <nav>
+    <a href="#about">About</a>
+    <a href="#admissions">Admissions</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  
+  <section id="about">
+    <h2>About Us</h2>
+    <p>Located in Share, Ifelodun LGA, Kwara State, The Rocky Dove International School is committed to excellence in education, character development, and spiritual growth. Our mission is to raise a generation of excellent minds equipped for the future.</p>
+  </section>
+  
+  <section id="admissions">
+    <h2>Admission Process</h2>
+    <p>Fill the form below to begin your child's journey with us:</p>
+    
+    <div id="statusMessage" class="status-message"></div>
+    
+    <form class="admission-form" id="admissionForm">
+      <div class="form-group">
+        <label for="dob">Date of Birth:</label>
+        <input type="date" id="dob" name="dob" required />
+      </div>
+      
+      <div class="form-group">
+        <label for="surname">Surname:</label>
+        <input type="text" id="surname" name="surname" required />
+      </div>
+      
+      <div class="form-group">
+        <label for="middlename">Middle Name:</label>
+        <input type="text" id="middlename" name="middlename" />
+      </div>
+      
+      <div class="form-group">
+        <label for="firstname">First Name:</label>
+        <input type="text" id="firstname" name="firstname" required />
+      </div>
+      
+      <div class="form-group">
+        <label for="guardian">Guardian's Name:</label>
+        <input type="text" id="guardian" name="guardian" required />
+      </div>
+      
+      <div class="form-group">
+        <label for="phone">Guardian's Phone Number:</label>
+        <input type="tel" id="phone" name="phone" required />
+      </div>
+      
+      <div class="form-group">
+        <label for="email">Guardian's Email (Optional):</label>
+        <input type="email" id="email" name="email" />
+      </div>
+      
+      <div class="form-group">
+        <label for="address">Home Address:</label>
+        <textarea id="address" name="address" rows="4" required></textarea>
+      </div>
+      
+      <button type="submit" id="submitBtn">Submit Application</button>
+    </form>
+  </section>
+  
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p><strong>Phone:</strong> 08067900683, 07060992254, 09020334903</p>
+    <p><strong>Location:</strong> Share, Ifelodun Local Government Area, Kwara State</p>
+    <p><strong>Email:</strong> info@rockydoveschool.edu.ng</p>
+  </section>
+  
+  <div class="footer">
+    &copy; 2025 The Rocky Dove International School. All rights reserved.
+  </div>
+
+  <script>
+    // Initialize EmailJS with your User ID
+    // IMPORTANT: Replace 'YOUR_USER_ID' with your actual EmailJS User ID
+    emailjs.init('0xV7fTTw_H7WJdRl8');
+    
+    // Handle form submission
+    document.getElementById('admissionForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      
+      const submitBtn = document.getElementById('submitBtn');
+      const statusMessage = document.getElementById('statusMessage');
+      
+      // Disable submit button
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+      
+      // Get form data
+      const formData = {
+        dob: document.getElementById('dob').value,
+        surname: document.getElementById('surname').value,
+        middlename: document.getElementById('middlename').value,
+        firstname: document.getElementById('firstname').value,
+        guardian: document.getElementById('guardian').value,
+        phone: document.getElementById('phone').value,
+        email: document.getElementById('email').value || 'Not provided',
+        address: document.getElementById('address').value,
+        submission_date: new Date().toLocaleString()
+      };
+      
+      // Send email using EmailJS
+      // IMPORTANT: Replace 'YOUR_SERVICE_ID' and 'YOUR_TEMPLATE_ID' with your actual IDs
+      emailjs.send('service_9p2uyg8', 'template_rzt131s', formData)
+        .then(function(response) {
+          // Success
+          statusMessage.className = 'status-message success';
+          statusMessage.textContent = 'Application submitted successfully! We will contact you soon.';
+          
+          // Reset form
+          document.getElementById('admissionForm').reset();
+          
+          // Reset button
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Submit Application';
+          
+          // Hide success message after 5 seconds
+          setTimeout(() => {
+            statusMessage.style.display = 'none';
+          }, 5000);
+          
+        }, function(error) {
+          // Error
+          statusMessage.className = 'status-message error';
+          statusMessage.textContent = 'Failed to submit application. Please try again or contact us directly.';
+          
+          // Reset button
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Submit Application';
+          
+          console.error('EmailJS Error:', error);
+        });
+    });
+  </script>
+</body>
+</html>
